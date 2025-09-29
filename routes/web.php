@@ -31,3 +31,5 @@ Route::get('/about', function () {
 });
 
 Route::get('/matakuliah', [MatakuliahController::class, 'index']);
+
+//hahhhhahahaha
