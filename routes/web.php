@@ -34,3 +34,4 @@ Route::get('/matakuliah', [MatakuliahController::class, 'index']);
 
 //hahhhhahahaha
 // ada kucing terbang 😼
+// zombie
