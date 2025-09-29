@@ -33,3 +33,4 @@ Route::get('/about', function () {
 Route::get('/matakuliah', [MatakuliahController::class, 'index']);
 
 //hahhhhahahaha
+// ada kucing terbang 😼
