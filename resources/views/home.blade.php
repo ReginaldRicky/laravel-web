@@ -22,158 +22,120 @@
     display: flex;
     flex-direction: column;
   }
-  header {
-    padding: 2rem;
-    text-align: center;
-    font-size: 2.8rem;
-    font-weight: 600;
-    color: #fff;
-    text-shadow: 0 0 20px rgba(255 255 255 / 0.6);
-  }
-  #btnReload {
-    display: block;
-    margin: 0 auto 2rem auto;
-    padding: 0.8rem 2.5rem;
-    font-weight: 700;
-    background: linear-gradient(45deg, #ff6a00, #ee0979, #6a11cb);
-    background-size: 300% 300%;
-    color: #fff;
-    border: none;
-    border-radius: 30px;
-    cursor: pointer;
-    box-shadow: 0 6px 20px rgba(255 106 0, 0.6);
-    transition: background-position 3s ease, box-shadow 0.3s ease, transform 0.2s ease;
-  }
-  #btnReload:hover {
-    background-position: 100% 0;
-    box-shadow: 0 10px 30px rgba(255 106 0, 0.8);
-    transform: scale(1.1);
-  }
-  .gallery {
-    max-width: 1200px;
-    margin: 0 auto 3rem auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 2rem;
-    padding: 0 1rem;
-  }
-  .gallery-item {
-    position: relative;
-    border-radius: 50%;
-    overflow: hidden;
-    cursor: pointer;
-    filter: drop-shadow(0 6px 12px rgba(255 106 0, 0.7));
-    animation: fadeInUp 0.6s ease forwards;
-    opacity: 0;
-    transform: translateY(20px);
-    background: radial-gradient(circle at center, #fff4 30%, transparent 70%);
-  }
-  .gallery-item img {
-    width: 160px;
-    height: 160px;
-    object-fit: cover;
-    border-radius: 50%;
-    transition: transform 0.4s ease, filter 0.4s ease;
-  }
-  .gallery-item:hover img {
-    transform: scale(1.15);
-    filter: drop-shadow(0 0 15px #ff6a00cc);
-  }
-  .caption {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(20, 20, 20, 0.7);
-    padding: 6px 16px;
-    border-radius: 25px;
-    font-weight: 700;
-    color: #fff;
-    font-size: 0.9rem;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    pointer-events: none;
-    user-select: none;
-    text-shadow: 0 0 4px rgba(0,0,0,0.8);
-  }
-  .gallery-item:hover .caption {
-    opacity: 1;
-  }
-  footer {
-    text-align: center;
-    padding: 1rem;
-    background: rgba(0,0,0,0.25);
-    color: #fff;
-    font-weight: 700;
-    font-size: 0.9rem;
-    margin-top: auto;
-    text-shadow: 0 0 8px rgba(0,0,0,0.5);
-  }
-
-  @keyframes fadeInUp {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
 </style>
+    {{-- Bootstrap 5 CSS dari CDN untuk styling --}}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 </head>
 <body>
 
-<header>Galeri Foto Random Stylish</header>
+    {{-- Bagian Navigasi --}}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="/">NamaProyek</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Tentang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Layanan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-<button id="btnReload" aria-label="Reload gambar">🔄 Muat Ulang Gambar</button>
+    {{-- Konten Utama Halaman Home --}}
+    <main class="container my-5">
 
-<section class="gallery" id="gallery">
-  <!-- Gambar muncul di sini -->
-</section>
+        {{-- Hero Section / Jumbotron --}}
+        <div class="p-5 mb-4 bg-light rounded-3 text-center">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">Selamat Datang di Website Kami! 🚀</h1>
+                <p class="fs-4 col-md-8 mx-auto">Ini adalah halaman utama yang dibangun menggunakan Laravel Blade. Template ini responsif, modern, dan siap untuk Anda kembangkan lebih lanjut.</p>
+                <a href="#" class="btn btn-primary btn-lg mt-3">Pelajari Lebih Lanjut</a>
+            </div>
+        </div>
 
-<footer>© 2025 Galeri Foto Stylish. All rights reserved.</footer>
+        {{-- Features Section --}}
+        <div class="row text-center">
+            <h2 class="mb-4">Fitur Unggulan Kami</h2>
 
-<script>
-  const gallery = document.getElementById('gallery');
-  const btnReload = document.getElementById('btnReload');
-  const count = 12; // jumlah gambar
+            {{-- Fitur 1 --}}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Desain Modern</h5>
+                        <p class="card-text">Dibangun dengan Bootstrap 5 untuk memastikan tampilan yang bersih dan responsif di semua perangkat.</p>
+                    </div>
+                </div>
+            </div>
 
-  const captions = [
-    "Indah", "Menawan", "Epic", "Alami", "Menyegarkan",
-    "Magis", "Damai", "Eksotis", "Mempesona", "Unik",
-    "Cerah", "Misterius"
-  ];
+            {{-- Fitur 2 --}}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Struktur Blade</h5>
+                        <p class="card-text">Menggunakan sistem layout Blade yang efisien untuk kemudahan maintenance dan pengembangan.</p>
+                    </div>
+                </div>
+            </div>
 
-  function loadImages() {
-    gallery.innerHTML = ''; // clear dulu
-    for(let i=0; i < count; i++) {
-      const div = document.createElement('div');
-      div.className = 'gallery-item';
-      div.style.animationDelay = `${i * 0.1}s`;
+            {{-- Fitur 3 --}}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Mudah Dikustomisasi</h5>
+                        <p class="card-text">Kode yang rapi dan terstruktur, memudahkan Anda untuk mengubah konten sesuai kebutuhan proyek.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-      const img = document.createElement('img');
-      img.src = `https://source.unsplash.com/random/160x160?sig=${Date.now() + i}`;
-      img.alt = 'Foto Random';
+    </main>
 
-      const cap = document.createElement('div');
-      cap.className = 'caption';
-      cap.textContent = captions[i % captions.length];
+    {{-- Bagian Footer --}}
+    <footer class="bg-light text-center text-lg-start mt-auto">
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05);">
+            © {{ date('Y') }} Hak Cipta:
+            <a class="text-dark" href="/">NamaPerusahaan.com</a>
+        </div>
+    </footer>
 
-      div.appendChild(img);
-      div.appendChild(cap);
-      gallery.appendChild(div);
-    }
-  }
+    {{-- Bootstrap 5 JS Bundle dari CDN --}}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
 
-  btnReload.addEventListener('click', () => {
-    btnReload.disabled = true;
-    btnReload.textContent = 'Memuat...';
-    setTimeout(() => {
-      loadImages();
-      btnReload.textContent = '🔄 Muat Ulang Gambar';
-      btnReload.disabled = false;
-    }, 1000);
-  });
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Form Pertanyaan</h5>
 
-  loadImages();
-</script>
+        <form action="{{ route('question.store') }}" method="POST">
+            @csrf
+            <div class="mb-3">
+                <label for="nama" class="form-label">Nama</label>
+                <input type="text" class="form-control" name="nama">
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="text" class="form-control" name="email">
+            </div>
+            <div class="mb-3">
+                <label for="pertanyaan" class="form-label">Pertanyaan</label>
+                <textarea class="form-control" rows="4" name="pertanyaan"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Kirim Pertanyaan</button>
+        </form>
+    </div>
+</div>
 
 </body>
 </html>
