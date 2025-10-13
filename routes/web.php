@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\PegawaiController;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\QuestionController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -43,3 +45,5 @@ Route::post('/question/store', [QuestionController::class, 'store'])
 Route::get('/auth', [AuthController::class, 'index']);
 
 Route::get('/auth/login', [AuthController::class, 'login']);
+
+Route::get('/pegawai', [PegawaiController::class, 'index']);
