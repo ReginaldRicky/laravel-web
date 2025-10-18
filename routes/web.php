@@ -34,10 +34,10 @@ Route::get('/about', function () {
     return view('halaman-about');
 });
 
-Route::get('/matakuliah', [MatakuliahController::class, 'index']);
+Route::get('/matakuliah', [MatakuliahController::class, 'index'])->name('matakuliah');
 
 
-Route::get('/home', [HomeController::class, 'index']);
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 Route::post('/question/store', [QuestionController::class, 'store'])
 		->name('question.store');

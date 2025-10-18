@@ -27,6 +27,7 @@ class QuestionController extends Controller
      */
     public function store(Request $request)
     {
+
         $data['nama']           = $request->nama;
         $data['email']          = $request->email;
         $data['pertanyaan']     = $request->pertanyaan;
@@ -37,8 +38,10 @@ class QuestionController extends Controller
 		    'pertanyaan' => 'required|max:300|min:8',
 		]);
 
-        return view('home-question-respon', $data);
-
+        // return view('home-question-respon', $data);
+        // return redirect()->route('home');
+        // return redirect()->away('https://pcr.ac.id');
+        return redirect()->route('home')->with('info', 'Kerja Bagus 👌😼');
     }
 
     /**

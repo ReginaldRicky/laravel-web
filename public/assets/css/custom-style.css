@@ -1,0 +1,27 @@
+body {
+    font-family: 'MyCustomFont';
+    margin: 0;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 50%, #ff6a00 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+.navbar-logo{
+    height: 150px;
+    width: auto;
+}
+.navbar-logo img{
+    width: 100px;
+}
+@font-face {
+    font-family: "Michroma", sans-serif;
+    src: url('assets/fonts/MyCustomFont.ttf');
+}
+
+.font-custom{
+    font-family: "Michroma", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
