@@ -29,7 +29,6 @@ class PelangganController extends Controller
      */
     public function store(Request $request)
     {
-
         // dd($request->all());
 
         $data['first_name'] = $request->first_name;
