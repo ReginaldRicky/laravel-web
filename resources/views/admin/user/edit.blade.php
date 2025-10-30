@@ -31,14 +31,14 @@
             <div class="col-12 mb-4">
                 <div class="card border-0 shadow components-section">
                     <div class="card-body">
-                        <form action="{{ route('user.store') }}" method="POST">
+                        <form action="{{ route('user.update') }}" method="POST">
                             @csrf
                             <div class="row mb-4">
                                 <div class="col-lg-4 col-sm-6">
                                     <!-- Name -->
                                     <div class="mb-3">
                                         <label for="name" class="form-label">Name</label>
-                                        <input type="text" id="first_name" name="first_name" class="form-control" required value="{{ $dataUser->name }}">
+                                        <input type="text" id="name" name="first_name" class="form-control" required value="{{ $dataUser->name }}">
                                     </div>
 
                                      <!-- Email -->

@@ -38,7 +38,7 @@ Route::get('/about', function () {
     return view('halaman-about');
 });
 
-Route::get('/matakuliah', [MatakuliahController::class, 'index'])->name('matakuliah');
+// Route::get('/matakuliah', [MatakuliahController::class, 'index'])->name('matakuliah');
 
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -46,17 +46,17 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::post('/question/store', [QuestionController::class, 'store'])
 		->name('question.store');
 
-Route::get('/auth', [AuthController::class, 'index']);
+// Route::get('/auth', [AuthController::class, 'index']);
 
-Route::get('/auth/login', [AuthController::class, 'login']);
+// Route::get('/auth/login', [AuthController::class, 'login']);
 
 
 Route::get('/pegawai', [PegawaiController::class, 'index']);
 
 Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-Route::get('/pegawai', [PegawaiController::class, 'index']);
+// Route::get('/pegawai', [PegawaiController::class, 'index']);
 
 Route::resource('pelanggan', PelangganController::class);
 
-Route::resource('user', UserController::class);
+Route::resource('/user', UserController::class);

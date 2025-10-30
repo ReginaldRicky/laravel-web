@@ -30,6 +30,7 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
+        dd('MASUK STORE', $request->all());
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
@@ -65,19 +66,30 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        $user_id = $id;
-        $user = User::findOrFail($user_id);
+/**
+ * Update the specified resource in storage.
+ */
+public function update(Request $request, string $id)
+{
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|unique:users,email,' . $id,
+        'password' => 'nullable|min:8|confirmed',
+    ]);
 
-        $user->name = $request->name;
-        $user->email = $request->email;
-        $user->password = $request->password;
-        $user->confirm = $request->confirm;
+    $user = User::findOrFail($id);
 
-        $user->save();
-        return redirect()->route('user.index')->with('success','Perubahan Data Berhasil!');
+    $user->name = $request->name;
+    $user->email = $request->email;
+
+    if ($request->filled('password')) {
+        $user->password = Hash::make($request->password);
     }
+
+    $user->save();
+    return redirect()->route('user.index')->with('success', 'Perubahan Data Berhasil!');
+}
+
 
     /**
      * Remove the specified resource from storage.
